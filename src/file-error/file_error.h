@@ -57,7 +57,7 @@ public:
 
 
 
-    bool isMultierror();
+    bool isMultierror() const noexcept;
 
     const char *message() const noexcept;
 
