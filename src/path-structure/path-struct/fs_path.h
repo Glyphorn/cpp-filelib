@@ -41,11 +41,11 @@ struct Path {
 
     Path() noexcept;
 
-    Path(const Path& other);
+    Path(const Path& other) noexcept;
 
     Path(Path&& other) noexcept;
 
-    Path& operator=(const Path& other);
+    Path& operator=(const Path& other) noexcept;
 
     Path& operator=(Path&& other) noexcept;
 
@@ -65,8 +65,8 @@ struct Path {
 private:
 
 
-    NativePathType M_pathname{};
-    NativePathType M_absolute_path{};
+    NativePathType pathname_{};
+    
 };
 
 

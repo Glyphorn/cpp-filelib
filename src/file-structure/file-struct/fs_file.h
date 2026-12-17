@@ -18,9 +18,9 @@ private:
 
 
     
-    FileType M_file_type{FileType::None};
-    path M_path;
-    path M_absolute_path;
+    FileType file_type_{FileType::None};
+    PathType path_;
+    PathType absolute_path_;
 
     
 };

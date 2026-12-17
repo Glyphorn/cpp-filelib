@@ -11,8 +11,9 @@
 
 
 
+#include <cstdint>
 
-#include <vector>
+
 
 
 struct FileError {
@@ -20,53 +21,41 @@ struct FileError {
 private:
 
     using Bitmask = unsigned int;
+    using SystemCode = std::uint32_t;
 
 public:
 
+    FileError(Error error, Bitmask warnMask = 0u);
+
     
 
-    FileError() noexcept;
-
-    FileError(Error error) noexcept;
-
-    FileError(Bitmask errorMask) noexcept;
-
-    FileError(const FileError& other) noexcept;
-
-    FileError(FileError&& other) noexcept;
-
-    FileError& operator=(const FileError& other) noexcept;
-
-    FileError& operator=(FileError&& other) noexcept;
-
-    virtual ~FileError() noexcept;
-
-
-
-    Error error = Error::None;
-
-    Bitmask errorMask{};
-
-
-
-
-    bool operator==(const FileError& other) const noexcept;
-
-    bool operator!=(const FileError& other) const noexcept;
-
-
-
-
-    bool isMultierror() const noexcept;
-
+    Error error() const noexcept;
+    
     const char *message() const noexcept;
 
-    FileError& clear() noexcept;
+    bool hasWarning() const noexcept;
 
-    std::vector<Error> errors() const noexcept;
+    bool hasWarning(const Warning warn) const noexcept;
 
-    std::vector<const char *> messages() const noexcept;
+    Warning warning() noexcept;
+
+    const char *warningMessage(const Warning warn) const noexcept;
+
+    void setSysCode(SystemCode code) noexcept;
+
+    SystemCode sysCode() const noexcept;
     
+
+    
+private:
+
+    
+    Bitmask errorMask = Error::None;
+
+    Bitmask warnMask_{0u};
+
+    SystemCode sysCode_{0u};
+
 };
 
 

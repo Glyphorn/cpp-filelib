@@ -6,105 +6,62 @@
 
 
 
-FileError::FileError() noexcept : error{0u} {}
+
+FileError::FileError(Error error, Bitmask warnMask) noexcept : error_(error), warnMask_(warnMask) {}
 
 
 
-FileError::FileError(Error error) noexcept : error(error) {}
+Error FileError::error() const noexcept {
 
-
-
-FileError(Bitmask errorMask) noexcept : errorMask(errorMask) {
-
-    error = Error::MultiError;
+    return error_;
 }
 
 
 
-FileError::FileError(const FileError& other) noexcept {
+const char *FileError::message() const noexcept {
 
-    if(&other == this)
-        return;
+    #if 0
 
-    error = other.error;
-    errorMask = other.errorMask;
+    TODO: give message
+
+    #endif
 }
 
 
-FileError::FileError(FileError&& other) noexcept {
 
-    if(&other == this)
-        return;
+bool FileError::hasWarning() const noexcept {
 
-    error = other.error;
-    errorMask = other.errorMask;
+    return warnMask_ != 0u;
+}
+
+
+
+bool FileError::hasWarning(Warning warn) const noexcept {
+
+    return (warnMask_ & warn) != 0;
+}
+
+
+
+Warning FileError::warning() noexcept {
+
     
-    other.error = Error::Unspecified;
-    other.errorMask = 0u;
 }
 
 
-FileError& FileError::operator=(const FileError& other) noexcept {
+const char *FileError::warningMessage(Warning warn) const noexcept {
 
-    if(&other == this)
-        return *this;
-
-    error = other.error;
-    errorMask = other.errorMask;
-
-    return *this;
-}
-
-
-FileError& FileError::operator=(FileError&& other) noexcept {
-
-    if(&other == this)
-        return *this;
-
-    error = other.error;
-    errorMask = other.errorMask;
     
-    other.error = Error::Unspecified;
-    other.errorMask = 0u;
-
-    return *this;
 }
 
 
+void FileError::setSysCode(SystemCode code) noexcept {
 
-
-FileError::~FileError() noexcept {}
-
-
-
-
-bool FileError::operator==(const FileError& other) const noexcept {
-
-    return error == other.error && errorMask == other.errorMask;
+    sysCode_ = code;
 }
 
 
-bool FileError::operator!=(const FileError& other) const noexcept {
+SystemCode FileError::sysCode() const noexcept {
 
-    return !((*this).operator==(other));
+    return sysCode_;
 }
-
-
-bool FileError::isMultierror() const noexcept {
-
-    return (error == Error::MultiError && errorMask != 0u);
-}
-
-
-FileError& FileError::clear() noexcept {
-
-    error = Error::None;
-    errorMask = 0u;
-
-    return *this;
-}
-
-
-
-
-
