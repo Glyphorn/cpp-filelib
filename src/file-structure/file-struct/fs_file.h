@@ -13,24 +13,30 @@ struct File : public FileError {
 
 private:
 
-    using Bitmask = unsigned int;
+    using PathType = Path;
 
-    using SystemCode = std::uint32_t;
+
+public:
+
+
 
     
-
+    
 private:
     
-    FileType fileType_{FileType::None};
-    Path path_;
-    Path absolutePath_;
+    FileType fileType_ = FileType::None;
+    PathType path_;
+    PathType absolutePath_;
 
     
-/*
-    Bitmask errorMask_ = 0u;
 
-    Bitmask warningMask_ = 0u; 
-*/
+    bool operator!() const noexcept;
+
+    bool operator~() const noexcept;
+
+    explicit operator bool() const noexcept;
+
+    bool good() const noexcept;
     
 };
 

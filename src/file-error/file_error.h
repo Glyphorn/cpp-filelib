@@ -18,7 +18,7 @@
 
 struct FileError {
 
-private:
+protected:
 
     using Bitmask = unsigned int;
     using SystemCode = std::uint32_t;
@@ -99,7 +99,7 @@ public:
 
 
     
-private:
+protected:
 
     
     Bitmask errorMask_ = static_cast<Bitmask>(Error::None);
