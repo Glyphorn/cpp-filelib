@@ -4,24 +4,33 @@
 
 
 
+#include <cstdint>
 
 
 
 
+struct File : public FileError {
 
-struct File {
+private:
 
+    using Bitmask = unsigned int;
+
+    using SystemCode = std::uint32_t;
 
     
 
 private:
-
+    
+    FileType fileType_{FileType::None};
+    Path path_;
+    Path absolutePath_;
 
     
-    FileType file_type_{FileType::None};
-    PathType path_;
-    PathType absolute_path_;
+/*
+    Bitmask errorMask_ = 0u;
 
+    Bitmask warningMask_ = 0u; 
+*/
     
 };
 

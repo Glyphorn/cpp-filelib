@@ -6,62 +6,218 @@
 
 
 
+FileError::FileError(Bitmask errorMask, Bitmask warnMask = 0u) noexcept : errorMask_(errorMask) {
 
-FileError::FileError(Error error, Bitmask warnMask) noexcept : error_(error), warnMask_(warnMask) {}
-
-
-
-Error FileError::error() const noexcept {
-
-    return error_;
+    warningMask_ = (warnMask == 0u) ? (static_cast<Bitmask>(Warning::None)) : warnMask;
 }
 
 
 
-const char *FileError::message() const noexcept {
 
-    #if 0
 
-    TODO: give message
+Bitmask FileError::errorMask() const noexcept {
 
-    #endif
+    return errorMask_;
 }
 
 
 
-bool FileError::hasWarning() const noexcept {
+Bitmask FileError::warningMask() const noexcept {
 
-    return warnMask_ != 0u;
+    return warningMask_;
 }
 
 
 
-bool FileError::hasWarning(Warning warn) const noexcept {
 
-    return (warnMask_ & warn) != 0;
+
+
+
+Error FileError::error() noexcept {
+
+
+    if(errorMask_ == (static_cast<Bitmask>(Error::None)))
+        return Error::None;
+
+    
+    Error current_error = (static_cast<Error>(errorMask_ & (~errorMask_ + 1u)));
+
+    remove(current_error);
+
+    return current_error;
 }
 
 
 
 Warning FileError::warning() noexcept {
 
-    
-}
 
-
-const char *FileError::warningMessage(Warning warn) const noexcept {
+    if(warningMask_ == (static_cast<Bitmask>(Warning::None)))
+        return Warning::None;
 
     
+    Warning current_warning = (static_cast<Warning>(warningMask_ & (~warningMask_ + 1u)));
+
+    remove(current_warning);
+
+    return current_warning;
 }
 
 
-void FileError::setSysCode(SystemCode code) noexcept {
 
-    sysCode_ = code;
+
+
+
+
+const char* FileError::message(Error error) const noexcept {
+
+    return GlobalErrorMessage(error);
 }
+
+
+const char* FileError::message(Warning warn) const noexcept {
+
+    return GlobalWarningMessage(warn);
+}
+
+
+
+
+
+
+
+
+
+bool FileError::hasError() const noexcept {
+
+    return errorMask_ != (static_cast<Bitmask>(Error::None));
+}
+
+
+bool FileError::has(Error error) const noexcept {
+
+    return (errorMask_ & (static_cast<Bitmask>(error))) != 0;
+}
+
+
+
+bool FileError::hasWarning() const noexcept {
+
+    return warningMask_ != (static_cast<Bitmask>(Warning::None));
+}
+
+
+bool FileError::has(Warning warn) const noexcept {
+
+    return warningMask_ & (static_cast<Bitmask>(warn)) != 0;
+}
+
+
+
+
+
+
+
 
 
 SystemCode FileError::sysCode() const noexcept {
 
     return sysCode_;
+}
+
+
+
+
+
+
+
+
+
+void FileError::add(Error error) noexcept {
+
+    errorMask_ |= (static_cast<Bitmask>(error));
+}
+
+
+void FileError::add(Warning warn) noexcept {
+
+    warningMask_ |= (static_cast<Bitmask>(warn));
+}
+
+
+
+
+
+
+
+
+
+void FileError::updateError(Bitmask errorMask) noexcept {
+
+    errorMask_ = errorMask;
+}
+
+
+void FileError::updateWarning(Bitmask warnMask) noexcept {
+
+    warningMask_ = warnMask;
+}
+
+
+
+
+
+
+
+void FileError::clearError() noexcept {
+
+    errorMask_ = (static_cast<Bitmask>(Error::None));
+}
+
+
+void FileError::clearWarning() noexcept {
+
+    warningMask_ = (static_cast<Bitmask>(Warning::None));
+}
+
+
+
+
+
+
+
+
+void FileError::remove(Error error) noexcept {
+
+    errorMask_ &= ~(static_cast<Bitmask>(error));
+}
+
+
+void FileError::remove(Warning warn) noexcept {
+
+    warningMask_ &= ~(static_cast<Bitmask>(warn));
+}
+
+
+
+
+
+
+
+
+void FileError::clear() noexcept {
+
+    clearError(), clearWarning();
+    
+}
+
+
+
+
+
+
+
+void FileError::setSystemCode(SystemCode code) noexcept {
+
+    sysCode_ = code;
 }
