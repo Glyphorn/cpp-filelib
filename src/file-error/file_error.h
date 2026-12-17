@@ -15,6 +15,10 @@
 
 
 
+struct ErrorTypeDisambiguator {};
+struct WarningTypeDisambiguator {};
+
+
 
 struct FileError {
 
@@ -28,6 +32,8 @@ public:
     
     
     FileError(Bitmask errorMask, Bitmask warnMask = 0u) noexcept;
+
+    FileError(Bitmask val, WarningTypeDisambiguator);
 
     FileError() = default;
 

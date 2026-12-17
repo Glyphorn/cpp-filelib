@@ -6,10 +6,17 @@
 
 
 
-FileError::FileError(Bitmask errorMask, Bitmask warnMask = 0u) noexcept : errorMask_(errorMask) {
+FileError::FileError(Bitmask errorMask, Bitmask warnMask) noexcept : errorMask_(errorMask) {
 
     warningMask_ = (warnMask == 0u) ? (static_cast<Bitmask>(Warning::None)) : warnMask;
 }
+
+
+
+
+FileError::FileError(Bitmask val, WarningTypeDisambiguator) noexcept : warningMask_(val) {}
+
+
 
 
 
