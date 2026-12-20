@@ -11,7 +11,15 @@
 
 
 
+
+#include "error_types.h"
+
+
 #include <cstdint>
+
+
+
+
 
 
 
@@ -24,7 +32,7 @@ struct FileError {
 
 protected:
 
-    using Bitmask = unsigned int;
+    using Bitmask = unsigned long long;
     using SystemCode = std::uint32_t;
 
 public:
@@ -33,7 +41,9 @@ public:
     
     FileError(Bitmask errorMask, Bitmask warnMask = 0u) noexcept;
 
-    FileError(Bitmask val, WarningTypeDisambiguator);
+    FileError(Bitmask val, WarningTypeDisambiguator) noexcept;
+
+    FileError(Bitmask val, ErrorTypeDisambiguator) noexcept;
 
     FileError() = default;
 
@@ -73,6 +83,9 @@ public:
 
     bool has(Warning warn) const noexcept;
 
+    explicit operator bool() const noexcept;
+
+    bool noerror() const noexcept;
 
     SystemCode sysCode() const noexcept;
 

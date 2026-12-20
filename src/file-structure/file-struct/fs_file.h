@@ -4,6 +4,8 @@
 
 
 
+#include "file_error.h"
+
 #include <cstdint>
 
 
@@ -28,8 +30,22 @@ private:
     PathType path_;
     PathType absolutePath_;
 
-    
 
+
+public:
+
+
+    void IMove() noexcept;
+
+    void OMove() noexcept;
+
+    FileSizeType IPosition() const noexcept;
+
+    FileSizeType OPosition() const noexcept;
+
+
+
+    
     bool operator!() const noexcept;
 
     bool operator~() const noexcept;

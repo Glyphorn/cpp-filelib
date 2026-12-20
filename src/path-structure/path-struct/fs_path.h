@@ -7,14 +7,14 @@
 
 
 
-#if LINUX || MAC || IOS || ANDROID
+#if CRUX_LINUX || CRUX_MAC || CRUX_IOS || CRUX_ANDROID
 
     using NativeChar = char;
 
     static constexpr NativeChar pathSeprator = '/';
 
 
-#if WINDOWS
+#elif CRUX_WINDOWS
 
     using NativeChar = wchar_t;
 
@@ -39,33 +39,33 @@ using NativePathType = std::basic_string<NativeChar>;
 struct Path {
 
 
-    Path() noexcept;
+    Path() noexcept = default;
 
-    Path(const Path& other) noexcept;
+    Path(const Path& other) noexcept = default;
 
-    Path(Path&& other) noexcept;
+    Path(Path&& other) noexcept = default;
 
-    Path& operator=(const Path& other) noexcept;
+    Path& operator=(const Path& other) noexcept = default;
 
-    Path& operator=(Path&& other) noexcept;
+    Path& operator=(Path&& other) noexcept = default;
 
 
 
 
     /* Utils */
 
-    void clear();
+    Path& clear() noexcept;
 
-    std::string string();
+    std::string string() const noexcept;
 
-    NativePathType nativeString();
+    NativePathType nativeString() conse noexcept;
 
 
 
 private:
 
 
-    NativePathType pathname_{};
+    NativePathType pathName_{};
     
 };
 

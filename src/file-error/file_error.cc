@@ -2,14 +2,18 @@
 
 
 
+
+
 #include "file_error.h"
 
 
 
-FileError::FileError(Bitmask errorMask, Bitmask warnMask) noexcept : errorMask_(errorMask) {
 
-    warningMask_ = (warnMask == 0u) ? (static_cast<Bitmask>(Warning::None)) : warnMask;
-}
+
+
+
+
+FileError::FileError(Bitmask errorMask, Bitmask warnMask) noexcept : errorMask_(errorMask), warningMask_(warnMask) {}
 
 
 
@@ -19,17 +23,19 @@ FileError::FileError(Bitmask val, WarningTypeDisambiguator) noexcept : warningMa
 
 
 
+FileError::FileError(Bitmask val, ErrorTypeDisambiguator) noexcept : errorMask_(val) {}
 
 
 
-Bitmask FileError::errorMask() const noexcept {
+
+FileError::Bitmask FileError::errorMask() const noexcept {
 
     return errorMask_;
 }
 
 
 
-Bitmask FileError::warningMask() const noexcept {
+FileError::Bitmask FileError::warningMask() const noexcept {
 
     return warningMask_;
 }
@@ -116,18 +122,26 @@ bool FileError::hasWarning() const noexcept {
 
 bool FileError::has(Warning warn) const noexcept {
 
-    return warningMask_ & (static_cast<Bitmask>(warn)) != 0;
+    return (warningMask_ & (static_cast<Bitmask>(warn))) != 0;
 }
 
 
 
+FileError::operator bool() const noexcept {
+
+    return hasError() || hasWarning();
+}
 
 
 
+bool FileError::noerror() const noexcept {
+
+    return !(hasError() || hasWarning());
+}
 
 
 
-SystemCode FileError::sysCode() const noexcept {
+FileError::SystemCode FileError::sysCode() const noexcept {
 
     return sysCode_;
 }
