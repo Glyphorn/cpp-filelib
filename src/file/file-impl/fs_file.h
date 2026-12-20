@@ -11,11 +11,11 @@
 
 
 
-struct File : public FileError {
+struct File : public FileHandler, public FileError, public Path {
 
 private:
 
-    using PathType = Path;
+
 
 
 public:
@@ -39,10 +39,24 @@ public:
 
     void OMove() noexcept;
 
-    FileSizeType IPosition() const noexcept;
+    OffsetType IPosition() const noexcept;
 
-    FileSizeType OPosition() const noexcept;
+    OffsetType OPosition() const noexcept;
 
+
+
+    SizeType size() const;
+
+    bool isOpen() const noexcept;
+
+
+    void open();
+    void close();
+
+    void read();
+    void write();
+
+    void atomicWrite();
 
 
     

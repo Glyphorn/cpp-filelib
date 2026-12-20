@@ -21,9 +21,14 @@ FileError::FileError(Bitmask errorMask, Bitmask warnMask) noexcept : errorMask_(
 FileError::FileError(Bitmask val, WarningTypeDisambiguator) noexcept : warningMask_(val) {}
 
 
-
-
 FileError::FileError(Bitmask val, ErrorTypeDisambiguator) noexcept : errorMask_(val) {}
+
+
+
+
+
+
+
 
 
 
@@ -39,6 +44,8 @@ FileError::Bitmask FileError::warningMask() const noexcept {
 
     return warningMask_;
 }
+
+
 
 
 
@@ -82,6 +89,8 @@ Warning FileError::warning() noexcept {
 
 
 
+
+
 const char* FileError::message(Error error) const noexcept {
 
     return GlobalErrorMessage(error);
@@ -114,6 +123,7 @@ bool FileError::has(Error error) const noexcept {
 
 
 
+
 bool FileError::hasWarning() const noexcept {
 
     return warningMask_ != (static_cast<Bitmask>(Warning::None));
@@ -124,6 +134,11 @@ bool FileError::has(Warning warn) const noexcept {
 
     return (warningMask_ & (static_cast<Bitmask>(warn))) != 0;
 }
+
+
+
+
+
 
 
 
@@ -138,6 +153,11 @@ bool FileError::noerror() const noexcept {
 
     return !(hasError() || hasWarning());
 }
+
+
+
+
+
 
 
 
@@ -238,7 +258,7 @@ void FileError::clear() noexcept {
 
 
 
-void FileError::setSystemCode(SystemCode code) noexcept {
+void FileError::setSystemCode(SystemCode sys_code) noexcept {
 
-    sysCode_ = code;
+    sysCode_ = sys_code;
 }

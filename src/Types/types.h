@@ -11,11 +11,21 @@ namespace crux {
 
 
 
-using FSizeType   = std::uintmax_t;
-using FOffsetType = std::intmax_t;
-using IOSizeType     = std::uintmax_t;
+using SizeType   = std::uintmax_t;
+using SSizeType  = std::intmax_t;    
+using OffsetType = std::intmax_t;
+using IOSizeType = std::intmax_t;
 
 
+    
+    
+using ErrorType   = Error;
+using WarningType = Warning;
+
+
+    
+using Bitmask    = unsigned long long;
+using SystemCode = std::uint_32_t;
 
 
 }
