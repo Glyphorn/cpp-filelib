@@ -11,11 +11,14 @@ namespace crux {
 
 
 
-using SizeType   = std::uintmax_t;
-using SSizeType  = std::intmax_t;    
+using SizeType   = std::intmax_t;
+using USizeType  = std::uintmax_t;
+
+
+    /*
 using OffsetType = std::intmax_t;
 using IOSizeType = std::intmax_t;
-
+    */
 
     
     
