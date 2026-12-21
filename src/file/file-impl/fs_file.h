@@ -11,7 +11,7 @@
 
 
 
-struct File : public FileHandler, public FileError, public Path {
+struct File : public FileHandler, public FileStream, public FileError, public Path {
 
 private:
 
