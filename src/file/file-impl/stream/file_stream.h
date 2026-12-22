@@ -4,6 +4,12 @@
 
 
 
+#include "offset.h"
+
+
+
+
+
 struct FileStream {
 
 
@@ -16,17 +22,46 @@ protected:
     int init_cache(bool throw_ = false);
     /* initialization of cache */
 
-    void set_cache_ptr(Byte* st, Byte* end, Byte* cur) noexcept;
+    void set_cache_ptr(Byte* st, Byte* end, Byte* len) noexcept;
+
+    void set_lcache_ptr(Byte* st, Byte* end, Byte* len)
+
+    void null_cache_ptr() noexcept;
+
+    void null_lcache_ptr() noexcept;
+
+    void clear_cache() noexcept;
+
+    void clear_lcache() noexcept;
+
+    bool is_valid_cache_ptr(void* ptr) const noexcept;
 
 
 public:
 
 
+    void clearCache() noexcept;
 
+    void IMove(SizeType size, RelativeOffset rel_off) noexcept;
+
+    void IMove(SizeType size) noexcept;
+
+    void OMove(SizeType size, RelativeOffset rel_off) noexcept;
+
+    void OMove(SizeType size) noexcept;
+
+    SizeType IPosition() const noexcept;
+
+    SizeType OPosition() const noexcept;
+
+
+    
+
+    
 protected:
 
 
-    constexpr USizeType small_buffer_size_ = 500; /* small local buffer size 500 bytes */
+    constexpr USizeType local_cache_size_ = 500; /* small local buffer size 500 bytes */
 
     
     constexpr USizeType cache_size_ = 64 * 1024; /* file buffer cache size 64 kb */
@@ -34,10 +69,11 @@ protected:
     static constexpr USizeType required_alignment_;
 
     
-    Byte small_buffer_[small_buffer_size_];
-    Byte* small_buff_start_ptr_ = small_buffer_;
-    Byte* small_buff_cur_ptr_ = small_buff_stptr_;
-    Byte* small_buff_end_ptr_ = small_buff_startptr_ + small_buffer_size_;
+    Byte local_cache_[local_cache_size_];
+    
+    Byte* lcache_start_ = local_cache_;
+    Byte* lcache_end_ = local_cache_ + local_cache_size_;
+    Byte* lcache_len_ = lcache_start_;
 
 
     
@@ -45,9 +81,14 @@ protected:
     
     Byte* cache_start_ = nullptr;
     Byte* cache_end_ = nullptr;
-    Byte* cache_cur_ = nullptr;
+    Byte* cache_len_ = nullptr;
     
     bool is_cache_ = false;
+
+
+
+    SizeType I_cursor_ = 0;
+    SizeType O_cursor_ = 0;
 
     
 };
