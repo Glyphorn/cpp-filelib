@@ -16,7 +16,7 @@ void FileStream::clearCache() noexcept {
     is_cache_ = false;
     } else {
 
-        lcache_len_ = lcache_start_;
+        clear_lcache();
     }
     
 }
@@ -36,14 +36,24 @@ void FileStream::IMove(SizeType size_, RelativeOffset rel_off) noexcept {
 
         case beg:
 
-            if(size >= 0)
-                I_cursor_ = size_;
+            if(size_ < 0) {
+
+                add(Warning::BadCursorPos);
+                return;
+            }
+            
+            I_cursor_ = size_;
             break;
 
         case end:
 
-            if(size() + size_ >= 0)
-                I_cursor_ = size() + size_;
+            if((size() + size_) < 0) {
+
+                add(Warning::BadCursorPos);
+                return;
+            }
+            
+            I_cursor_ = size() + size_;
             break;
     }
 }
@@ -55,8 +65,11 @@ void FileStream::IMove(SizeType size_, RelativeOffset rel_off) noexcept {
 
 void FileStream::IMove(SizeType size_) noexcept {
 
-    if((I_cursor_ + size_) < 0)
+    if((I_cursor_ + size_) < 0) {
+
+        add(Warning::BadCursorPos);
         return;
+    }
 
     I_cursor_ += size_;
 }
@@ -75,15 +88,23 @@ void FileStream::OMove(SizeType size_, RelativeOffset rel_off) noexcept {
 
         case beg:
 
-            if((O_cursor_ + size_) < 0)
+            if((O_cursor_ + size_) < 0) {
+
+                add(Warning::BadCursorPos);
                 return;
+            }
+            
             O_cursor_ += size_;
             break;
 
         case end:
 
-            if((size() + size_) < 0)
+            if((size() + size_) < 0) {
+
+                add(Warning::BadCursorPos);
                 return;
+            }
+            
             O_cursor_ = size() + size_;
             break;
     }
@@ -93,8 +114,11 @@ void FileStream::OMove(SizeType size_, RelativeOffset rel_off) noexcept {
 
 void OMove(SizeType size_) noexcept {
 
-    if((O_cursor_ + size_) < 0)
+    if((O_cursor_ + size_) < 0) {
+
+        add(Warning::BadCursorPos);
         return;
+    }
 
     O_cursor_ += size_;
 }

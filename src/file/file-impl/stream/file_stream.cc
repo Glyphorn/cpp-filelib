@@ -77,12 +77,6 @@ void FileStream::null_cache_ptr() noexcept {
 }
 
 
-void FileStream::null_lcache_ptr() noexcept {
-
-    lcache_start_ = nullptr;
-    lcache_end_ = nullptr;
-    lcache_len_ = nullptr;
-}
 
 
 

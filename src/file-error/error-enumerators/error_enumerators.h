@@ -29,6 +29,8 @@ enum class Warning : unsigned long long {
     None = 0,
     Unexplained = BITMASK(0),
 
+    BadCursorPos = BITMASK(1),
+
     
 
     

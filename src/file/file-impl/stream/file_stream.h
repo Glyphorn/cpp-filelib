@@ -24,11 +24,9 @@ protected:
 
     void set_cache_ptr(Byte* st, Byte* end, Byte* len) noexcept;
 
-    void set_lcache_ptr(Byte* st, Byte* end, Byte* len)
+    void set_lcache_ptr(Byte* st, Byte* end, Byte* len) noexcept;
 
     void null_cache_ptr() noexcept;
-
-    void null_lcache_ptr() noexcept;
 
     void clear_cache() noexcept;
 
