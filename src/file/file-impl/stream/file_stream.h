@@ -10,7 +10,7 @@
 
 
 
-struct FileStream {
+struct FileStream : public FileHandler {
 
 
 protected:

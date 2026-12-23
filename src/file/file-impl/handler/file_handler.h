@@ -12,7 +12,7 @@
 
 
 
-struct FileHandler {
+struct FileHandler : public Path {
 
 
 protected:
@@ -31,7 +31,7 @@ public:
 protected:
 
 
-    HandleType handler_ = HandlerType{};
+    HandleType handle_ = HandleType{};
 
     
 
