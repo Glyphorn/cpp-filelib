@@ -116,7 +116,13 @@ public:
     
     void setSystemCode(SystemCode sys_code) noexcept;
 
+/* experimental
 
+    bool error(Error& error);
+
+    bool warning(Warning& warning);
+
+*/
     
 protected:
 

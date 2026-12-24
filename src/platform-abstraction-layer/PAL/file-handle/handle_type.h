@@ -4,6 +4,10 @@
 
 
 
+#include "native_types.h"
+
+
+
 struct HandleTypeImpl {
 
 private:
@@ -69,7 +73,6 @@ private:
 };
 
 
-
-
+using HandleType = HandleTypeImpl;
 
 #endif

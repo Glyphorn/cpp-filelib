@@ -34,11 +34,28 @@ protected:
 
     bool is_valid_cache_ptr(void* ptr) const noexcept;
 
+    bool is_chunk_cached(const SizeType file_offset) const noexcept;
+
+    int sync_cache();
+
+    int refresh_cache(); 
+    
+
 
 public:
 
 
     void clearCache() noexcept;
+
+    void flushCache();
+
+    void diskFlush();
+
+    void hardFlush();
+
+    bool dirtyCache();
+
+    bool markDirty();
 
     void IMove(SizeType size, RelativeOffset rel_off) noexcept;
 
@@ -82,6 +99,9 @@ protected:
     Byte* cache_len_ = nullptr;
     
     bool is_cache_ = false;
+
+
+    bool is_dirty_cache_ = false;
 
 
 
